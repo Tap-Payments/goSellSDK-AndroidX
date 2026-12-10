@@ -21,12 +21,33 @@
 #-renamesourcefileattribute SourceFile
 
 #########################################################################
-# Retrofit 2
+# Retrofit 2 / R8 full mode
 #########################################################################
--keepattributes Signature
--keepclassmembernames,allowobfuscation interface * {
+# Retrofit reads generic return types and annotations through reflection.
+-keepattributes Signature, InnerClasses, EnclosingMethod
+-keepattributes RuntimeVisibleAnnotations, RuntimeVisibleParameterAnnotations, AnnotationDefault
+
+-keepclassmembers,allowshrinking,allowobfuscation interface * {
     @retrofit2.http.* <methods>;
 }
+
+# Retrofit creates service implementations with Proxy. R8 cannot discover
+# those implementations statically, so service interfaces must remain.
+-if interface * { @retrofit2.http.* <methods>; }
+-keep,allowoptimization,allowobfuscation interface <1>
+
+# Preserve inherited Retrofit service interfaces as well.
+-if interface * { @retrofit2.http.* <methods>; }
+-keep,allowoptimization,allowobfuscation interface * extends <1>
+
+# R8 full mode otherwise removes generic arguments from Retrofit method return
+# types (for example Call<PaymentOptionsResponse> becomes raw Call).
+-if interface * { @retrofit2.http.* public *** *(...); }
+-keep,allowoptimization,allowshrinking,allowobfuscation class <3>
+
+-keep,allowoptimization,allowshrinking,allowobfuscation class retrofit2.Response
+-keep,allowoptimization,allowshrinking,allowobfuscation class kotlin.coroutines.Continuation
+
 -dontwarn org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement
 
 

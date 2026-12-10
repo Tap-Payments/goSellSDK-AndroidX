@@ -95,7 +95,7 @@
 
 
   <string name="extra_fees_alert_confirm_message_title">Ekstra ücretleri onayla</string>
-  <string name="extra_fees_alert_message">Bu ödeme türü için toplam %s tutarında ek bir %s tutarında ödeme alınacaktır </string>
+  <string name="extra_fees_alert_message">Bu ödeme türü için toplam %2$s tutarında ek bir %1$s tutarında ödeme alınacaktır </string>
   <string name="extra_fees_alert_confirm_message_confirm">Onay</string>
   <string name="extra_fees_alert_confirm_message_cancel">İptal</string>
 

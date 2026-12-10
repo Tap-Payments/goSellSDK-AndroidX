@@ -93,7 +93,7 @@
 
 
   <string name="extra_fees_alert_confirm_message_title">تأكيد الرسوم الإضافية</string>
-  <string name="extra_fees_alert_message">سوف تتم إضافة  %s لهذه العملية، إجمالي المبلغ المطلوب  %s</string>
+  <string name="extra_fees_alert_message">سوف تتم إضافة  %1$s لهذه العملية، إجمالي المبلغ المطلوب  %2$s</string>
   <string name="extra_fees_alert_confirm_message_confirm">تأكيد</string>
   <string name="extra_fees_alert_confirm_message_cancel">إلغاء</string>
 

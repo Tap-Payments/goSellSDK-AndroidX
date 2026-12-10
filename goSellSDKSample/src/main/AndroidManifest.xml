@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    package="company.tap.sample">
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
 
@@ -55,9 +54,6 @@
                 />
         </activity>
 
-        <meta-data
-            android:name="io.fabric.ApiKey"
-            android:value="8bd8cf203548a5b7986799e05753f301310914f5" />
     </application>
 
 </manifest>

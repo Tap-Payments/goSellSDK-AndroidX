@@ -95,7 +95,7 @@
 
 
   <string name="extra_fees_alert_confirm_message_title">Zusätzliche Gebühren bestätigen</string>
-  <string name="extra_fees_alert_message">Für diese Zahlungsart wird eine zusätzliche Gebühr in Höhe von %s erhoben, die sich auf einen Gesamtbetrag von %s beläuft </string>
+  <string name="extra_fees_alert_message">Für diese Zahlungsart wird eine zusätzliche Gebühr in Höhe von %1$s erhoben, die sich auf einen Gesamtbetrag von %2$s beläuft </string>
   <string name="extra_fees_alert_confirm_message_confirm">Bestätigen</string>
   <string name="extra_fees_alert_confirm_message_cancel">Abbrechen</string>
 
