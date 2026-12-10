@@ -1,4 +1,7 @@
 # CHANGELOG
+## [3.19.50] - 2026-12-10
+### Hot Fix:
+- Handling for R8 proguard
 ## [3.19.49] - 2026-07-12
 ### Hot Fix:
 - Handling for NPE app language
