@@ -18,6 +18,12 @@ def getVersionName = { ->
         return null;
     }
 }
+
+// JitPack supplies the tag through -Pversion. Use it consistently for the
+// Android artifact and Maven publication, with git tags as the local fallback.
+def sdkVersion = providers.gradleProperty("version").orNull ?: getVersionName() ?: "0.0.0-SNAPSHOT"
+version = sdkVersion
+
 android {
     compileSdkVersion 35
     defaultConfig {
@@ -25,7 +31,7 @@ android {
         namespace "company.tap.gosellapi"
         targetSdkVersion 35
         versionCode 2
-        versionName getVersionName()
+        versionName sdkVersion
         consumerProguardFiles 'proguard-rules.pro'
         multiDexEnabled true
     }
@@ -120,7 +126,7 @@ afterEvaluate {
 
                 groupId = "com.github.Tap-Payments"
                 artifactId = "goSellSDK-AndroidX"
-                version = "3.19.48"
+                version = sdkVersion
 
                 // Variant-aware: ensure dependencies are included in POM
                 pom.withXml {
