@@ -1,5 +1,7 @@
 package company.tap.gosellapi.internal.api.api_service;
 
+import android.util.Log;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
@@ -18,6 +20,7 @@ import company.tap.gosellapi.internal.api.responses.PaymentOptionsResponse;
 import company.tap.gosellapi.internal.api.serializers.SecureSerializer;
 import company.tap.gosellapi.internal.exceptions.NoAuthTokenProvidedException;
 import company.tap.gosellapi.internal.interfaces.SecureSerializable;
+import company.tap.gosellapi.internal.utils.SecretKeyMasker;
 import okhttp3.Interceptor;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -91,7 +94,11 @@ public final class RetrofitHelper {
                     .addHeader(API_Constants.CONTENT_TYPE_KEY, API_Constants.CONTENT_TYPE_VALUE).build();
             return chain.proceed(request);
         });
-        httpClientBuilder.addInterceptor(new HttpLoggingInterceptor().setLevel(!BuildConfig.DEBUG ? HttpLoggingInterceptor.Level.NONE : HttpLoggingInterceptor.Level.NONE));
+        HttpLoggingInterceptor loggingInterceptor = new HttpLoggingInterceptor(
+                message -> Log.d("OkHttp", SecretKeyMasker.mask(message))
+        );
+        loggingInterceptor.setLevel(!BuildConfig.DEBUG ? HttpLoggingInterceptor.Level.NONE : HttpLoggingInterceptor.Level.NONE);
+        httpClientBuilder.addInterceptor(loggingInterceptor);
 
         return httpClientBuilder.build();
     }
