@@ -20,6 +20,7 @@ import company.tap.gosellapi.internal.api.responses.PaymentOptionsResponse;
 import company.tap.gosellapi.internal.api.serializers.SecureSerializer;
 import company.tap.gosellapi.internal.exceptions.NoAuthTokenProvidedException;
 import company.tap.gosellapi.internal.interfaces.SecureSerializable;
+import company.tap.gosellapi.internal.utils.SecretKeyMasker;
 import okhttp3.Interceptor;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -98,15 +99,15 @@ public final class RetrofitHelper {
              * this will be used for debugging
              */
             if (showDebug) {
-                Log.e("dataRequestBody Request", String.valueOf(request.toString()));
+                Log.e("dataRequestBody Request", SecretKeyMasker.mask(String.valueOf(request.toString())));
                 if (request.body() != null) {
-                    Log.e("dataRequestBody body", bodyToString(request.body()));
+                    Log.e("dataRequestBody body", SecretKeyMasker.mask(bodyToString(request.body())));
                 }
 
-                Log.e("dataRequestBody Headers", String.valueOf(request.headers().toString()));
+                Log.e("dataRequestBody Headers", SecretKeyMasker.mask(String.valueOf(request.headers().toString())));
                 Response response = chain.proceed(request);
                 try {
-                    Log.e("dataRequestBody response", response.toString());
+                    Log.e("dataRequestBody response", SecretKeyMasker.mask(response.toString()));
                 } catch (Exception ex) {
                     return response;
                 }
@@ -115,7 +116,11 @@ public final class RetrofitHelper {
             return chain.proceed(request);
         });
 
-        httpClientBuilder.addInterceptor(new HttpLoggingInterceptor().setLevel(showDebug ? HttpLoggingInterceptor.Level.BODY : HttpLoggingInterceptor.Level.NONE));
+        HttpLoggingInterceptor loggingInterceptor = new HttpLoggingInterceptor(
+                message -> Log.d("OkHttp", SecretKeyMasker.mask(message))
+        );
+        loggingInterceptor.setLevel(showDebug ? HttpLoggingInterceptor.Level.BODY : HttpLoggingInterceptor.Level.NONE);
+        httpClientBuilder.addInterceptor(loggingInterceptor);
 
         return httpClientBuilder.build();
     }
