@@ -7,6 +7,8 @@ import org.json.JSONTokener;
 
 import java.io.Serializable;
 
+import company.tap.gosellapi.internal.utils.SecretKeyMasker;
+
 /**
  * Model for response errors
  * <br>
@@ -34,7 +36,7 @@ public class GoSellError implements Serializable {
      */
     GoSellError(int errorCode, String errorBody, Throwable throwable) {
         this.errorCode = errorCode;
-        this.errorBody = errorBody;
+        this.errorBody = SecretKeyMasker.mask(errorBody);
         this.throwable = throwable;
     }
 
