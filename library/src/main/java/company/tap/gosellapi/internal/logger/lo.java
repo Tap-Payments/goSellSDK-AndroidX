@@ -4,6 +4,8 @@ import android.content.Context;
 import android.content.pm.ApplicationInfo;
 import android.util.Log;
 
+import company.tap.gosellapi.internal.utils.SecretKeyMasker;
+
 /**
  * The type Lo.
  */
@@ -30,7 +32,8 @@ public class lo {
             String className = fullClassName.substring(fullClassName.lastIndexOf(".") + 1);
             String methodName = Thread.currentThread().getStackTrace()[3].getMethodName();
             int lineNumber = Thread.currentThread().getStackTrace()[3].getLineNumber();
-            Log.d("goTap_logger: " + className + "." + methodName + "():" + lineNumber, (message == null ? "" : message));
+            Log.d("goTap_logger: " + className + "." + methodName + "():" + lineNumber,
+                    SecretKeyMasker.mask(message == null ? "" : message));
         }
     }
 
